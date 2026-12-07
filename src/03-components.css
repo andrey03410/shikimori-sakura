@@ -201,6 +201,24 @@ body a.b-anime_status_tag[href]:hover { filter: brightness(.96) saturate(1.1); }
   box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(176, 120, 200, .45), 0 6px 14px rgba(80, 40, 100, .18);
 }
 
+/* Friends / members grids: the site cuts names to the avatar width
+   ("kostyank…"). Give each person a little more room and two lines. */
+.cc:has(> .b-user.named_avatar) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 16px 10px;
+}
+.cc:has(> .b-user.named_avatar)::before, .cc:has(> .b-user.named_avatar)::after { content: none; }
+.cc > .b-user.named_avatar {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  float: none; width: auto !important; min-width: 0; margin: 0 !important; text-align: center;
+}
+.cc > .b-user.named_avatar .name {
+  display: -webkit-box; max-width: 100%; overflow: hidden;
+  font-size: 12.5px; font-weight: 600; line-height: 1.3; white-space: normal; overflow-wrap: anywhere;
+  text-overflow: clip; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+
 /* --- Poster cards ------------------------------------------------------- */
 .b-catalog_entry .cover .image-decor,
 .b-catalog_entry .cover .image-decor img,

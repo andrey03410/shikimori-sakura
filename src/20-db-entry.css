@@ -18,6 +18,10 @@
 .b-db_entry > .c-image { grid-area: image; float: none; width: auto !important; min-width: 0; margin: 0 !important; }
 .b-db_entry > .c-about { grid-area: about; float: none; width: auto !important; min-width: 0; margin: 0 !important; container: sk-about / inline-size; }
 .b-db_entry > .c-description { grid-area: desc; float: none; width: auto !important; min-width: 0; margin: 0 !important; }
+/* People pages have two of them ("Лучшие роли", "Лучшие работы"): the
+   following ones take their own rows under the first instead of sharing
+   the "desc" cell */
+.b-db_entry > .c-description ~ .c-description { grid-area: auto; grid-column: 2; }
 .b-db_entry > .c-image > .cc.block { margin-bottom: 0; }
 .b-db_entry .c-poster { float: none; width: auto; margin: 0; }
 .b-db_entry .c-actions { float: none; width: auto; margin: 0; }
@@ -69,6 +73,11 @@
   border-radius: var(--sk-r-l);
   background: var(--sk-surface);
   box-shadow: var(--sk-shadow-1), var(--sk-highlight);
+}
+/* Not in the list yet: the card would hold only the button, which then
+   truncates ("Добавить в спис…"). Let the button take the full width. */
+.b-db_entry > .c-image > .b-user_rate:has(.b-add_to_list .trigger .plus):not(:has(.rate-show)) {
+  padding: 0; border: 0; background: none; box-shadow: none;
 }
 .b-user_rate .rate-show { margin-top: 12px; }
 .b-user_rate .rate-number { color: var(--sk-ink); font-weight: 700; }
@@ -365,6 +374,7 @@ body .b-link_button::before, body .b-link_button::after { color: inherit !import
 }
 @media screen and (max-width: 767px) {
   .b-db_entry { grid-template-columns: minmax(0, 1fr); grid-template-areas: "image" "about" "desc"; grid-template-rows: auto; gap: 16px; }
+  .b-db_entry > .c-description ~ .c-description { grid-column: 1; }
   .b-db_entry > .c-image { display: grid; grid-template-columns: minmax(0, 168px) minmax(0, 1fr); gap: 14px; align-items: start; }
   /* Poster on top, actions as one row under it (the site squeezes them
      into a narrow column beside the poster) */
@@ -383,3 +393,15 @@ body .b-link_button::before, body .b-link_button::after { color: inherit !import
   .b-db_entry > .c-image { grid-template-columns: minmax(0, 1fr); }
   .b-db_entry > .c-image > .cc.block { max-width: 210px !important; margin: 0 auto; }
 }
+
+/* People: "Лучшие работы" cards are narrow (6 in a row). Titles get two
+   lines instead of "Звучи, э…", role and year read left to right. */
+.c-works .b-catalog_entry .title {
+  display: -webkit-box; overflow: hidden; white-space: normal;
+  line-height: 1.3; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+.c-works .b-catalog_entry .misc {
+  flex-wrap: wrap; justify-content: flex-start; gap: 0 6px;
+  color: var(--sk-ink-3); line-height: 1.35; text-align: left;
+}
+.c-works .b-catalog_entry .misc > span { overflow: visible; white-space: normal; text-overflow: clip; text-align: left !important; }

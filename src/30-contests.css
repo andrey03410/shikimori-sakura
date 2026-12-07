@@ -40,7 +40,11 @@
   font-variant-numeric: tabular-nums;
 }
 .p-contests-index .contests li.contest a,
-.p-contests-index .contests li.contest > span { min-width: 0; overflow: hidden; color: var(--sk-ink); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.p-contests-index .contests li.contest > span {
+  display: -webkit-box; min-width: 0; overflow: hidden;
+  color: var(--sk-ink); font-weight: 600; line-height: 1.3; white-space: normal;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
 .p-contests-index .contests li.contest a:hover { color: var(--sk-link-hover); }
 
 /* --- Contest page ------------------------------------------------------- */
@@ -364,4 +368,9 @@
   .p-contests .match-losers .subheadline { font-size: 10px; letter-spacing: .06em; }
   .p-contests .cc-result { padding: 12px; }
   .p-contests .cc-result .c-winner > .b-catalog_entry { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+}
+
+/* Phones: the date chip ate half the row; put it above the title */
+@media screen and (max-width: 767px) {
+  .p-contests-index .contests li.contest { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
