@@ -166,3 +166,16 @@ body.p-achievements .l-page .b-achievement .c-about .title { grid-column: 1 / -1
   .p-achievements .cc-authors, .p-achievements-author .cc,
   .p-achievements-index .c-franchises .cc, .p-achievements-franchise .cc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Franchise level page (/achievements/franchise/<id>): one badge per level,
+   no title or progress. Show the picture at its own 3:2 ratio, without an
+   empty card around it and without a bare "%" chip. */
+.p-achievements .b-achievement.is-badge:not([data-progress])::after { content: none; }
+.p-achievements .b-achievement.is-badge.is-no_label {
+  max-width: 360px; padding: 0; border: 0; background: none; box-shadow: none; overflow: visible;
+}
+.p-achievements .b-achievement.is-badge.is-no_label::before { content: none; }
+.p-achievements .b-achievement.is-no_label .c-image a.b-badge {
+  width: 100% !important; max-width: none !important; height: auto !important; aspect-ratio: 3 / 2;
+  border-radius: var(--sk-r); box-shadow: var(--sk-shadow-1);
+}

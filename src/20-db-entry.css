@@ -405,3 +405,10 @@ body .b-link_button::before, body .b-link_button::after { color: inherit !import
   color: var(--sk-ink-3); line-height: 1.35; text-align: left;
 }
 .c-works .b-catalog_entry .misc > span { overflow: visible; white-space: normal; text-overflow: clip; text-align: left !important; }
+
+/* People and characters: the site cuts "Информация" to ~3 lines and adds
+   "развернуть" even when one or two lines are hidden. These blocks are
+   short, so always show them whole. */
+.b-entry-info.b-height_shortened { height: auto !important; overflow: visible !important; }
+.b-entry-info.b-height_shortened::after { content: none !important; }
+.b-entry-info.b-height_shortened + .b-height_shortener { display: none !important; }

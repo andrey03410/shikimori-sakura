@@ -6,7 +6,7 @@ body::before{content: "";position: fixed;inset: 0;z-index: -1;pointer-events: no
 radial-gradient(ellipse 60% 50% at 8% 12%, rgba(255, 214, 236, .38), transparent 70%),
 radial-gradient(ellipse 55% 45% at 92% 88%, rgba(200, 214, 255, .30), transparent 70%),
 linear-gradient(180deg, rgba(246, 234, 252, .18), rgba(233, 220, 245, .26)),
-url(https://raw.githubusercontent.com/andrey03410/shikimori-sakura/v1.3.0/assets/sakura-bg.jpg) center / cover no-repeat}
+url(https://raw.githubusercontent.com/andrey03410/shikimori-sakura/v1.4.0/assets/sakura-bg.jpg) center / cover no-repeat}
 a, .b-link{transition: color var(--sk-fast) ease, background-color var(--sk-fast) ease, border-color var(--sk-fast) ease, box-shadow var(--sk-fast) ease, opacity var(--sk-fast) ease}
 .b-link, .b-link:visited{color: var(--sk-link)}
 .b-link:hover{color: var(--sk-link-hover)}
@@ -671,6 +671,10 @@ body.p-achievements .l-page .b-achievement .c-about .title{grid-column: 1 / -1; 
 .p-achievements .cc-authors, .p-achievements-author .cc,
 .p-achievements-index .c-franchises .cc, .p-achievements-franchise .cc{grid-template-columns: repeat(2, minmax(0, 1fr))}
 }
+.p-achievements .b-achievement.is-badge:not([data-progress])::after{content: none}
+.p-achievements .b-achievement.is-badge.is-no_label{max-width: 360px; padding: 0; border: 0; background: none; box-shadow: none; overflow: visible}
+.p-achievements .b-achievement.is-badge.is-no_label::before{content: none}
+.p-achievements .b-achievement.is-no_label .c-image a.b-badge{width: 100% !important; max-width: none !important; height: auto !important; aspect-ratio: 3 / 2;border-radius: var(--sk-r); box-shadow: var(--sk-shadow-1)}
 .p-user_histories .history-page .mischeadline{margin: 24px 0 12px; color: var(--sk-ink-2); font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase}
 .p-user_histories .history-interval{position: relative;display: flex;flex-direction: column;gap: 6px;padding-left: 18px}
 .p-user_histories .history-interval::before{content: "";position: absolute;left: 4px;top: 6px;bottom: 6px;width: 2px;border-radius: 2px;background: linear-gradient(180deg, #d8c2e8, rgba(216, 194, 232, .2))}
@@ -841,6 +845,9 @@ body .b-link_button::before, body .b-link_button::after{color: inherit !importan
 .c-works .b-catalog_entry .title{display: -webkit-box; overflow: hidden; white-space: normal;line-height: 1.3; -webkit-box-orient: vertical; -webkit-line-clamp: 2}
 .c-works .b-catalog_entry .misc{flex-wrap: wrap; justify-content: flex-start; gap: 0 6px;color: var(--sk-ink-3); line-height: 1.35; text-align: left}
 .c-works .b-catalog_entry .misc > span{overflow: visible; white-space: normal; text-overflow: clip; text-align: left !important}
+.b-entry-info.b-height_shortened{height: auto !important; overflow: visible !important}
+.b-entry-info.b-height_shortened::after{content: none !important}
+.b-entry-info.b-height_shortened + .b-height_shortener{display: none !important}
 .p-animes_collection .cc-entries,
 .p-mangas_collection .cc-entries,
 .p-ranobe_collection .cc-entries,
